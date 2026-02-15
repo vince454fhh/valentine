@@ -1,0 +1,183 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine's Surprise 💌</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family: 'Poppins', sans-serif;
+    overflow:hidden;
+    text-align:center;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    width:90%;
+    max-width:400px;
+    position:relative;
+}
+
+h1{
+    font-family:'Great Vibes', cursive;
+    font-size:40px;
+    color:#e91e63;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+.open-btn{
+    background:#ff4081;
+    color:white;
+}
+
+.yes-btn{
+    background:#4CAF50;
+    color:white;
+}
+
+.no-btn{
+    background:#f44336;
+    color:white;
+    position:absolute;
+}
+
+.start-btn{
+    background:#2196F3;
+    color:white;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.hidden{
+    display:none;
+}
+
+p{
+    text-align:left;
+    line-height:1.5;
+    font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Password Screen -->
+    <div id="passwordScreen">
+        <h1>Enter Password 🔐</h1>
+        <input type="password" id="passwordInput" placeholder="Enter password">
+        <br>
+        <button class="open-btn" onclick="checkPassword()">Submit</button>
+        <!-- Start Music Button -->
+        <br>
+        <button class="start-btn" onclick="startMusic()">Start Music 🎵</button>
+        <p id="error" style="color:red;"></p>
+    </div>
+
+    <!-- Invitation Screen -->
+    <div id="inviteScreen" class="hidden">
+        <h1>Hello Aki</h1>
+        <p>Can I be your Valentine?</p>
+        <button class="yes-btn" id="yesBtn" onclick="sayYes()">Yes</button>
+        <button class="no-btn" id="noBtn" onmouseover="moveNo()">No</button>
+    </div>
+
+    <!-- Sweet Yes Message -->
+    <div id="yesScreen" class="hidden">
+        <h1>💞 Happy Valentine’s Day!</h1>
+        <p>
+        Hi Aki,<br><br>
+        I’ve been meaning to tell you how much you mean to me. Every time I see your smile, hear your laugh, or just think about you, my day feels brighter. You make even the simplest moments feel special.<br><br>
+        I love how easy it is to be with you, how natural and comforting your presence feels. Out of everyone in the world, it’s you I think about, you I choose, and you I want to share memories with.<br><br>
+        So today, I’m asking… will you be my Valentine?<br><br>
+        Because spending this day with you would make it unforgettable, and honestly, I can’t imagine it any other way.
+        </p>
+    </div>
+
+</div>
+
+<!-- Background Music -->
+<video id="bgMusic" loop playsinline style="display:none;">
+    <source src="libo.mp4" type="video/mp4">
+</video>
+
+<script>
+let moving = true;
+let noTimer;
+
+// Check password
+function checkPassword(){
+    const pass = document.getElementById("passwordInput").value;
+    if(pass === "0801"){
+        document.getElementById("passwordScreen").classList.add("hidden");
+        document.getElementById("inviteScreen").classList.remove("hidden");
+
+        // Play music automatically if possible
+        let music = document.getElementById("bgMusic");
+        music.muted = false;
+        music.play().catch(() => {});
+
+        // Start timer for No button
+        noTimer = setTimeout(() => {
+            moving = false;
+            document.getElementById("noBtn").style.display="none";
+            document.getElementById("yesBtn").innerText="Yes 💖 (You have no other choice 😏)";
+        },5000); // 5 seconds
+    } else {
+        document.getElementById("error").innerText="Wrong password 💔";
+    }
+}
+
+// Start Music manually
+function startMusic(){
+    var music = document.getElementById("bgMusic");
+    music.muted = false;
+    music.play().catch(() => {});
+}
+
+// Moving No button
+function moveNo(){
+    if(!moving) return;
+    const btn = document.getElementById("noBtn");
+    const container = document.querySelector(".container");
+    btn.style.top = Math.random()*(container.clientHeight-50)+"px";
+    btn.style.left = Math.random()*(container.clientWidth-100)+"px";
+}
+
+// Yes button
+function sayYes(){
+    clearTimeout(noTimer);
+    document.getElementById("inviteScreen").classList.add("hidden");
+    document.getElementById("yesScreen").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
